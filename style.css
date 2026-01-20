@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap");
+
 /* Minimal, fast, mobile-first */
 :root{
   --bg:#0b1220;
@@ -10,15 +12,18 @@
   --good:#22c55e;
   --warn:#f59e0b;
   --bad:#ef4444;
+  --font-body: "Manrope", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
 }
 
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
   margin:0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: radial-gradient(1200px 800px at 20% -10%, rgba(124,58,237,.35), transparent 60%),
-              radial-gradient(1000px 700px at 100% 0%, rgba(34,197,94,.18), transparent 55%),
+  font-family: var(--font-body);
+  background: radial-gradient(1200px 800px at 15% -10%, rgba(124,58,237,.35), transparent 60%),
+              radial-gradient(1000px 700px at 100% 0%, rgba(34,197,94,.16), transparent 55%),
+              radial-gradient(900px 600px at 40% 120%, rgba(14,116,144,.22), transparent 55%),
               var(--bg);
   color:var(--text);
 }
@@ -46,7 +51,7 @@ body{
   border:1px solid var(--line);
   font-size:20px;
 }
-.brand__title{font-weight:800; letter-spacing:.2px}
+.brand__title{font-weight:800; letter-spacing:.2px; font-family: var(--font-display)}
 .brand__sub{color:var(--muted); font-size:12px; margin-top:2px}
 
 .actions{display:flex; gap:8px; align-items:center}
@@ -59,6 +64,7 @@ body{
   font-weight:600;
   text-decoration:none;
   cursor:pointer;
+  transition: transform .12s ease, background .2s ease, border-color .2s ease;
 }
 .pill:hover{background:var(--pill2)}
 .pill--ghost{background:transparent}
@@ -105,12 +111,13 @@ body{
 
 .card{
   border:1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
   border-radius:18px;
   overflow:hidden;
   display:flex;
   flex-direction:column;
   min-height: 360px;
+  box-shadow: 0 10px 30px rgba(3,7,18,.25);
 }
 
 .photoWrap{position:relative;}
@@ -252,6 +259,7 @@ body{
   color: white;
   font-weight:900;
   cursor:pointer;
+  transition: transform .12s ease, filter .2s ease;
 }
 .btn:hover{filter:brightness(1.05)}
 .btn--ghost{
@@ -322,20 +330,39 @@ body{
     flex-direction:column;
     align-items:flex-start;
     gap:10px;
+    border-bottom:0;
   }
   .actions{
     width:100%;
     flex-wrap:wrap;
+    gap:10px;
   }
   .actions .pill{
-    flex:1 1 auto;
+    flex:1 1 48%;
     text-align:center;
+    border-radius:16px;
   }
   .cta{
     flex-direction:column;
   }
   .btn{
     width:100%;
+  }
+  .brand{
+    width:100%;
+    background: rgba(255,255,255,.04);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:10px 12px;
+  }
+  .logo{
+    width:48px;
+    height:48px;
+    border-radius:16px;
+  }
+  .meta{
+    padding:6px 16px 0;
+    font-size:12px;
   }
 }
 
@@ -411,6 +438,22 @@ body{
 .priceOld{ text-decoration:line-through; opacity:.65; font-size:13px; }
 .priceSave{ font-size:12px; opacity:.9; }
 
+@media (max-width: 560px){
+  .promo-bar{
+    margin: 8px 16px 12px;
+    padding: 12px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background: linear-gradient(180deg, rgba(124,58,237,.14), rgba(255,255,255,.02));
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:8px;
+  }
+  .promo-input{ grid-column: 1 / -1; min-width:0; }
+  .promo-btn{ width:100%; }
+  .promo-btn--ghost{ background: rgba(255,255,255,.08); }
+  .promo-status{ grid-column: 1 / -1; font-size:12px; }
+}
 /* disabled CTA */
 .btn--disabled{ opacity:.5; cursor:not-allowed; pointer-events:none }
 
