@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121a2b'/%3E%3Cpath d='M12 38c18-10 28-8 40-16-4 10-16 18-30 22-6 2-10 0-10-6z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>Каталог кроссовок</title>
+  <meta name="description" content="Каталог кроссовок с фотографиями и размерами EU (CM), фото из Google Drive." />
+  <link rel="stylesheet" href="style.css?v=20260109" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">👟</div>
+      <div>
+        <div class="brand__title">Каталог кроссовок</div>
+        <div class="brand__sub">Фото 1-8 • EU + CM</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="pill" id="openSheet" href="#" target="_blank" rel="noreferrer">Таблица</a>
+      <button class="pill pill--ghost" id="filtersBtn" title="Открыть фильтры">Фильтры</button>
+      <button class="pill pill--ghost" id="refreshBtn" title="Обновить каталог">Обновить</button>
+    </div>
+  </header>
+
+  <div id="filtersBackdrop" class="filters-backdrop" hidden></div>
+
+  <section class="controls">
+    <div class="control control--search">
+      <label class="label" for="q">Поиск</label>
+      <input id="q" class="input" placeholder="Nike Dunk, Samba, код NK-DUNK-023..." autocomplete="off" />
+    </div>
+
+    <div class="control">
+      <label class="label" for="sex">Пол</label>
+      <select id="sex" class="select">
+        <option value="">Все</option>
+        <option value="M">Мужские</option>
+        <option value="W">Женские</option>
+        <option value="Z">Детские</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label class="label" for="brand">Бренд</label>
+      <select id="brand" class="select">
+        <option value="">Все</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label class="label" for="size">Размер (EU)</label>
+      <select id="size" class="select">
+        <option value="">Все</option>
+      </select>
+    </div>
+
+    <div class="control priceWrap">
+      <label class="label">Цена (₽)</label>
+      <div style="display:flex; gap:8px;">
+        <input id="priceMin" class="input" type="number" placeholder="мин" min="0" />
+        <input id="priceMax" class="input" type="number" placeholder="макс" min="0" />
+      </div>
+    </div>
+
+    <div class="control">
+      <label class="label" for="status">Наличие</label>
+      <select id="status" class="select">
+        <option value="">Все</option>
+        <option value="in_stock">В наличии</option>
+        <option value="preorder">Предзаказ</option>
+        <option value="sold_out">Нет</option>
+      </select>
+    </div> 
+
+    <div class="control">
+      <label class="label" for="sort">Сортировка</label>
+      <select id="sort" class="select">
+        <option value="relevance">По релевантности</option>
+        <option value="price_asc">Цена ↑</option>
+        <option value="price_desc">Цена ↓</option>
+        <option value="brand_asc">Бренд A-Z</option>
+        <option value="brand_desc">Бренд Z-A</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label class="label">&nbsp;</label>
+      <button id="clearFiltersBtn" class="pill pill--ghost" type="button">Сбросить фильтры</button>
+    </div> 
+  </section>
+
+  <section class="meta" id="meta"></section>
+
+  <main class="grid" id="grid">
+    <div class="skeleton">Загружаю каталог...</div>
+  </main>
+
+  <footer class="footer">
+  </footer>
+
+  <script src="app.js?v=20260109"></script>
+</body>
+</html>
